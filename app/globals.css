@@ -82,8 +82,8 @@ nav :is(button, a):is(:hover, :focus-visible)::before { transform: translateX(-5
   width: max-content;
   line-height: 1.208333;
 }
-h1 { grid-area: 1 / 1 / 3 / 2; font-size: inherit; line-height: inherit; }
-h1 span { display: block; animation: horizontal var(--reveal); width: fit-content; }
+.intro h1 { grid-area: 1 / 1 / 3 / 2; font-size: inherit; line-height: inherit; }
+.intro h1 span { display: block; animation: horizontal var(--reveal); width: fit-content; }
 .phrase {
   position: absolute;
   right: calc(100% + .833333em);
@@ -91,7 +91,7 @@ h1 span { display: block; animation: horizontal var(--reveal); width: fit-conten
   font-size: .2em;
   text-align: right;
   white-space: nowrap;
-  animation: vertical var(--reveal);
+  animation: reveal-left var(--reveal);
 }
 .shape { grid-row: 1 / 2; }
 .build { grid-row: 2 / 3; }
@@ -103,8 +103,20 @@ h1 span { display: block; animation: horizontal var(--reveal); width: fit-conten
   height: 1.2em;
   animation: appear .01s linear .79s both;
 }
+.letters { display: inline-flex; white-space: pre; }
+/* Keep each letter's original width while drawing a temporary glyph over it. */
+.letters > [data-glyph] { position: relative; color: transparent; }
+.letters > [data-glyph]::after {
+  content: attr(data-glyph);
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  color: var(--brand);
+  pointer-events: none;
+}
 @keyframes horizontal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-@keyframes vertical { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes reveal-left { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 
 dialog { width: min(640px, 94vw); border: 0; padding: 0; color: inherit; background: white; }
