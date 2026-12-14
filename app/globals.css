@@ -119,6 +119,34 @@ nav :is(button, a):is(:hover, :focus-visible)::before { transform: translateX(-5
 @keyframes reveal-left { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 
+.home-location {
+  position: absolute;
+  left: max(20px, 2.222vw);
+  bottom: max(12px, 2.222vw - 10px, env(safe-area-inset-bottom));
+  display: grid;
+  align-items: center;
+  text-align: left;
+  overflow: hidden;
+  min-height: 44px;
+  font-size: clamp(14px, 1.25vw, 27px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  animation: appear .6s ease-out .55s backwards;
+}
+.home-location span {
+  grid-area: 1 / 1;
+  transition: transform .78s cubic-bezier(.45, 0, .2, 1);
+}
+.home-location span:first-child { padding-right: 1em; }
+.home-location span:last-child {
+  transform: translateX(100%);
+  color: var(--brand);
+}
+.home-location time { margin-left: .55em; font-variant-numeric: tabular-nums; }
+.home-location[data-clock="true"] span:first-child { transform: translateX(-100%); }
+.home-location[data-clock="true"] span:last-child { transform: translateX(0); }
+
 dialog { width: min(640px, 94vw); border: 0; padding: 0; color: inherit; background: white; }
 dialog::backdrop { background: rgb(0 0 0 / 25%); }
 article { padding: clamp(24px, 5vw, 56px); font-size: clamp(16px, 1.6vw, 21px); line-height: 1.55; }
@@ -137,6 +165,7 @@ dialog :is(a, button):is(:hover, :focus-visible) { color: var(--brand); }
     font-size: clamp(11px, 3.15vw, 16px);
   }
   nav { gap: 4vw; }
+  .home-location { left: 5vw; }
   .intro { left: 28%; top: 46%; font-size: 15.2vw; }
   .phrase { font-size: max(.21em, 12px); }
 }
