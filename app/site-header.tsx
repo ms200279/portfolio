@@ -1,21 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import Logo from "./logo";
 
-const sections = ["Work", "About", "Contact"] as const;
+const sections = ["About", "Contact"] as const;
 type Section = (typeof sections)[number];
 
 function SectionContent({ name }: { name: Section }) {
   switch (name) {
-    case "Work":
-      return (
-        <ul>
-          <li><strong>Orbit</strong>AI workspace · UX/UI & development</li>
-          <li><strong>Graduation Exhibition</strong>Digital archive · Web design & development</li>
-          <li><strong>Modular Cat Tower</strong>Pet furniture · Industrial design</li>
-        </ul>
-      );
     case "About":
       return <p>I’m Kim Minseok, a designer and developer with a background in industrial design engineering. I work across digital interfaces and physical products, from early sketches to working prototypes.</p>;
     case "Contact":
@@ -24,7 +17,7 @@ function SectionContent({ name }: { name: Section }) {
 }
 
 export default function SiteHeader({ onReplay }: { onReplay?: () => void }) {
-  const [section, setSection] = useState<Section>("Work");
+  const [section, setSection] = useState<Section>("About");
   const dialog = useRef<HTMLDialogElement>(null);
 
   return (
@@ -32,6 +25,7 @@ export default function SiteHeader({ onReplay }: { onReplay?: () => void }) {
       <header>
         <Logo onReplay={onReplay} />
         <nav aria-label="Portfolio">
+          <Link href="/domain"><span>Work</span></Link>
           {sections.map(item => (
             <button key={item} aria-haspopup="dialog" onClick={() => {
               setSection(item);
