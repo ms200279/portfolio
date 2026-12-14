@@ -66,10 +66,12 @@
 .domain-panel[data-active="true"]::before { opacity: 0; }
 
 .domain-title {
+  --label-inset: clamp(16px, 2.22vw, 48px);
   position: absolute;
-  top: 44.5%;
-  left: 46%;
-  transform: translate(-50%, -50%);
+  top: var(--label-inset);
+  left: calc(var(--label-inset) + .6em);
+  transform-origin: left center;
+  transform: translateY(-50%) rotate(90deg);
   font-size: clamp(15px, min(1.94vw, var(--slot) * .175), 42px);
   font-weight: 400;
   line-height: 1.2;
@@ -78,8 +80,9 @@
     font-size var(--expand), font-weight .4s ease-out;
 }
 .domain-panel[data-active="true"] .domain-title {
+  top: 44.5%;
   left: var(--inset);
-  transform: translate(0, -50%);
+  transform: translateY(-50%) rotate(0deg);
   font-size: clamp(26px, 2.5vw, 54px);
   font-weight: 700;
 }
@@ -120,12 +123,12 @@
 }
 @keyframes domain-move {
   from {
-    transform: translate(var(--from-x), var(--from-y)) scale(var(--from-scale));
+    transform: translate(var(--from-x), var(--from-y)) rotate(var(--from-angle, 0rad)) scale(var(--from-scale));
     font-weight: var(--from-weight);
     color: var(--from-color, white);
   }
   15% { color: black; }
-  to { transform: translate(0, 0) scale(1); font-weight: 700; color: black; }
+  to { transform: translate(0, 0) rotate(0rad) scale(1); font-weight: 700; color: black; }
 }
 .domain-work[data-moving] .domain-back {
   animation: appear .32s ease-out var(--title-duration) backwards;
@@ -212,7 +215,13 @@
     height: clamp(360px, 76svh, 860px);
     min-height: calc((var(--count) - 1) * (48px + var(--space)) + 176px);
   }
-  .domain-title { top: 50%; font-size: 18px; }
+  /* Stacked panels are short horizontal rows. */
+  .domain-title {
+    top: 50%;
+    left: var(--inset);
+    transform: translateY(-50%) rotate(0deg);
+    font-size: 18px;
+  }
   .domain-panel[data-active="true"] .domain-title { top: 40%; }
   .domain-description { top: 53%; width: calc(100% - 2 * var(--inset)); }
   .domain-project { width: 96%; aspect-ratio: 1.55; }

@@ -45,7 +45,7 @@ header {
 .logo:is(:hover, :focus-visible) .logo-track { transform: translateX(-100%); }
 .logo:is(:hover, :focus-visible) .logo-kim { transform: translateX(100%); color: var(--brand); }
 nav { display: flex; gap: 4.15vw; font-weight: 600; }
-nav :is(button, a) {
+nav a {
   display: grid;
   align-items: center;
   text-decoration: none;
@@ -55,9 +55,9 @@ nav :is(button, a) {
   text-transform: uppercase;
   transition: var(--highlight);
 }
-nav :is(button, a):is(:hover, :focus-visible) { color: var(--brand); }
-nav :is(button, a) span { display: block; transition: transform .32s ease-out; }
-nav :is(button, a)::before {
+nav a:is(:hover, :focus-visible) { color: var(--brand); }
+nav a span { display: block; transition: transform .32s ease-out; }
+nav a::before {
   content: "";
   position: absolute;
   left: 50%;
@@ -68,8 +68,8 @@ nav :is(button, a)::before {
   transform: translateX(-50%) scaleX(0);
   transition: transform .32s ease-out;
 }
-nav :is(button, a):is(:hover, :focus-visible) span { transform: translateY(1em); }
-nav :is(button, a):is(:hover, :focus-visible)::before { transform: translateX(-50%) scaleX(1); }
+nav a:is(:hover, :focus-visible) span { transform: translateY(1em); }
+nav a:is(:hover, :focus-visible)::before { transform: translateX(-50%) scaleX(1); }
 
 .intro {
   --reveal: 1.3s cubic-bezier(.22,1,.36,1) .25s both;
@@ -119,16 +119,29 @@ nav :is(button, a):is(:hover, :focus-visible)::before { transform: translateX(-5
 @keyframes reveal-left { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 
+.home-page, .contact-page {
+  --gutter: max(5.56vw, (100vw - 1920px) / 2);
+  display: flex;
+  flex-direction: column;
+}
+.site-footer {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: var(--gutter);
+  padding-bottom: max(clamp(16px, 4svh, 64px), env(safe-area-inset-bottom));
+  font-size: clamp(14px, 1.11vw, 24px);
+}
+.site-footer small { font-size: .93em; letter-spacing: -.018em; }
 .home-location {
-  position: absolute;
-  left: max(20px, 2.222vw);
-  bottom: max(12px, 2.222vw - 10px, env(safe-area-inset-bottom));
   display: grid;
   align-items: center;
   text-align: left;
   overflow: hidden;
   min-height: 44px;
-  font-size: clamp(14px, 1.25vw, 27px);
+  font-size: inherit;
   font-weight: 500;
   letter-spacing: -.025em;
   white-space: nowrap;
@@ -147,14 +160,6 @@ nav :is(button, a):is(:hover, :focus-visible)::before { transform: translateX(-5
 .home-location[data-clock="true"] span:first-child { transform: translateX(-100%); }
 .home-location[data-clock="true"] span:last-child { transform: translateX(0); }
 
-dialog { width: min(640px, 94vw); border: 0; padding: 0; color: inherit; background: white; }
-dialog::backdrop { background: rgb(0 0 0 / 25%); }
-article { padding: clamp(24px, 5vw, 56px); font-size: clamp(16px, 1.6vw, 21px); line-height: 1.55; }
-h2 { font-size: 2.4em; margin-bottom: .5em; }
-.close { float: right; text-decoration: underline; padding-block: .5em; }
-dialog :is(a, button) { transition: var(--highlight); }
-dialog :is(a, button):is(:hover, :focus-visible) { color: var(--brand); }
-
 @media (max-width: 960px) {
   .intro { font-size: min(10.6vw, 14vh); }
   .phrase { font-size: max(.2em, 12px); }
@@ -165,11 +170,13 @@ dialog :is(a, button):is(:hover, :focus-visible) { color: var(--brand); }
     font-size: clamp(11px, 3.15vw, 16px);
   }
   nav { gap: 4vw; }
-  .home-location { left: 5vw; }
+  .home-page, .contact-page { --gutter: 5vw; }
+  .site-footer { font-size: clamp(11px, 3.4vw, 13px); }
   .intro { left: 28%; top: 46%; font-size: 15.2vw; }
   .phrase { font-size: max(.21em, 12px); }
 }
 @media (max-height: 500px) and (orientation: landscape) {
+  .site-footer { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
   .intro { top: 39%; left: 46%; font-size: min(11vw, 18vh); }
 }
 @media (prefers-reduced-motion: reduce) {

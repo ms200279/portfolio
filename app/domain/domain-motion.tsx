@@ -6,6 +6,7 @@ type Origin = {
   slug: string;
   left: number;
   centerY: number;
+  angle: number;
   fontSize: number;
   fontWeight: string;
   color: string;
@@ -26,10 +27,15 @@ export function useDomainOrigin() {
     if (!origin || !title) return;
     const rect = title.getBoundingClientRect();
     const style = getComputedStyle(title);
+    // A click can interrupt the clockwise rotation anywhere between 0° and 90°.
+    // Recover the left-center pivot from the rotated bounding box.
+    const { a, b } = new DOMMatrixReadOnly(style.transform);
+    const halfHeight = parseFloat(style.height) / 2;
     origin.current = {
       slug,
-      left: rect.left,
-      centerY: rect.top + rect.height / 2,
+      left: rect.left + b * halfHeight,
+      centerY: rect.top + a * halfHeight,
+      angle: Math.atan2(b, a),
       fontSize: parseFloat(style.fontSize),
       fontWeight: style.fontWeight,
       color: style.color,
@@ -54,6 +60,7 @@ export function DomainEntry({ slug, children }: { slug: string; children: ReactN
     const size = parseFloat(getComputedStyle(title).fontSize);
     root.style.setProperty("--from-x", `${from.left - to.left}px`);
     root.style.setProperty("--from-y", `${from.centerY - to.top - to.height / 2}px`);
+    root.style.setProperty("--from-angle", `${from.angle}rad`);
     root.style.setProperty("--from-scale", String(from.fontSize / size));
     root.style.setProperty("--from-weight", from.fontWeight);
     root.style.setProperty("--from-color", from.color);
