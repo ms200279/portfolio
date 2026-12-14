@@ -119,16 +119,29 @@ nav :is(button, a):is(:hover, :focus-visible)::before { transform: translateX(-5
 @keyframes reveal-left { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 
+.home-page, .contact-page {
+  --gutter: max(5.56vw, (100vw - 1920px) / 2);
+  display: flex;
+  flex-direction: column;
+}
+.site-footer {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: var(--gutter);
+  padding-bottom: max(clamp(16px, 4svh, 64px), env(safe-area-inset-bottom));
+  font-size: clamp(14px, 1.11vw, 24px);
+}
+.site-footer small { font-size: .93em; letter-spacing: -.018em; }
 .home-location {
-  position: absolute;
-  left: max(20px, 2.222vw);
-  bottom: max(12px, 2.222vw - 10px, env(safe-area-inset-bottom));
   display: grid;
   align-items: center;
   text-align: left;
   overflow: hidden;
   min-height: 44px;
-  font-size: clamp(14px, 1.25vw, 27px);
+  font-size: inherit;
   font-weight: 500;
   letter-spacing: -.025em;
   white-space: nowrap;
@@ -165,11 +178,13 @@ dialog :is(a, button):is(:hover, :focus-visible) { color: var(--brand); }
     font-size: clamp(11px, 3.15vw, 16px);
   }
   nav { gap: 4vw; }
-  .home-location { left: 5vw; }
+  .home-page, .contact-page { --gutter: 5vw; }
+  .site-footer { font-size: clamp(11px, 3.4vw, 13px); }
   .intro { left: 28%; top: 46%; font-size: 15.2vw; }
   .phrase { font-size: max(.21em, 12px); }
 }
 @media (max-height: 500px) and (orientation: landscape) {
+  .site-footer { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
   .intro { top: 39%; left: 46%; font-size: min(11vw, 18vh); }
 }
 @media (prefers-reduced-motion: reduce) {
