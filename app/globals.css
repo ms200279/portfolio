@@ -13,50 +13,53 @@ main {
   overflow: clip;
 }
 header {
+  font-size: clamp(16px, 1.528vw, 33px);
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   padding: max(20px, 2.222vw) 4.86vw 0 max(20px, 2.222vw);
 }
 .logo {
-  --height: clamp(32px, 2.778vw, 60px);
-  background: #d9d9d9;
-  height: var(--height);
-  width: calc(3.2 * var(--height));
+  display: grid;
+  align-items: center;
+  height: 1.82em;
   overflow: hidden;
-  font-size: calc(.8 * var(--height));
-  line-height: var(--height);
+  text-align: left;
+  font-weight: 700;
   white-space: nowrap;
 }
-.logo span { display: block; }
-.logo span + span { font-size: .44em; font-weight: 700; }
-.logo:is(:hover, :focus-visible) span {
-  animation: roll 1.25s cubic-bezier(.22,1,.36,1) forwards;
+.logo span {
+  grid-area: 1 / 1;
+  padding-right: .65em;
+  transition: transform .55s cubic-bezier(.22,1,.36,1);
 }
-@keyframes roll {
-  0% { transform: translateY(0); }
-  32%, 60% { transform: translateY(-100%); }
-  100% { transform: translateY(-200%); }
+.logo span:last-child { transform: translateX(100%); }
+.logo:is(:hover, :focus-visible) span:first-child { transform: translateX(-100%); }
+.logo:is(:hover, :focus-visible) span:last-child { transform: translateX(0); }
+nav { display: flex; gap: 4.15vw; font-weight: 600; }
+nav button {
+  position: relative;
+  height: 2.82em;
+  padding-bottom: 1em;
+  text-transform: uppercase;
 }
-nav { display: flex; gap: 4.15vw; font-size: clamp(16px, 1.528vw, 33px); font-weight: 600; }
-nav button { position: relative; height: 1.82em; text-transform: uppercase; transition: transform .32s ease-out; }
+nav button span { display: block; transition: transform .32s ease-out; }
 nav button::before {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: calc(100% + .18em);
+  top: .55em;
   width: 1.45em;
   height: .27em;
   background: currentColor;
   transform: translateX(-50%) scaleX(0);
   transition: transform .32s ease-out;
 }
-nav:not(:has(:hover, :focus-visible)) button:first-child,
-nav button:is(:hover, :focus-visible) { transform: translateY(1em); }
-nav:not(:has(:hover, :focus-visible)) button:first-child::before,
+nav button:is(:hover, :focus-visible) span { transform: translateY(1em); }
 nav button:is(:hover, :focus-visible)::before { transform: translateX(-50%) scaleX(1); }
 
 .intro {
+  --reveal: 1.3s cubic-bezier(.22,1,.36,1) .25s both;
   position: absolute;
   left: 50%;
   top: 50%;
@@ -67,7 +70,7 @@ nav button:is(:hover, :focus-visible)::before { transform: translateX(-50%) scal
   line-height: 1.208333;
 }
 h1 { grid-area: 1 / 1 / 3 / 2; font-size: inherit; line-height: inherit; }
-h1 span { display: block; animation: horizontal .95s cubic-bezier(.22,1,.36,1) .25s both; width: fit-content; }
+h1 span { display: block; animation: horizontal var(--reveal); width: fit-content; }
 .phrase {
   position: absolute;
   right: calc(100% + .833333em);
@@ -75,7 +78,7 @@ h1 span { display: block; animation: horizontal .95s cubic-bezier(.22,1,.36,1) .
   font-size: .2em;
   text-align: right;
   white-space: nowrap;
-  animation: vertical .95s cubic-bezier(.22,1,.36,1) .25s both;
+  animation: vertical var(--reveal);
 }
 .shape { grid-row: 1 / 2; }
 .build { grid-row: 2 / 3; }
@@ -85,7 +88,7 @@ h1 span { display: block; animation: horizontal .95s cubic-bezier(.22,1,.36,1) .
   font-weight: 700;
   white-space: nowrap;
   height: 1.2em;
-  animation: appear .01s linear .64s both;
+  animation: appear .01s linear .79s both;
 }
 @keyframes horizontal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes vertical { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
@@ -105,9 +108,11 @@ strong { display: block; }
   .phrase { font-size: max(.2em, 12px); }
 }
 @media (max-width: 680px) {
-  header { padding: max(20px, env(safe-area-inset-top)) 5vw 0; }
-  .logo { --height: clamp(23px, 6.7vw, 32px); }
-  nav { gap: 4vw; font-size: clamp(11px, 3.15vw, 16px); }
+  header {
+    padding: max(20px, env(safe-area-inset-top)) 5vw 0;
+    font-size: clamp(11px, 3.15vw, 16px);
+  }
+  nav { gap: 4vw; }
   .intro { left: 28%; top: 46%; font-size: 15.2vw; }
   .phrase { font-size: max(.21em, 12px); }
 }

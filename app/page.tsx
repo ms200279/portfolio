@@ -14,12 +14,12 @@ function Role() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!node || reduced.matches) return;
     const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ<>/{}*+";
-    const start = performance.now() + 650;
+    const start = performance.now() + 800;
     let frame: number;
     let previous = -1;
     function animate(now: number) {
       if (!node) return;
-      const tick = Math.floor((now - start) / 32);
+      const tick = Math.floor((now - start) / 42);
       if (reduced.matches || tick >= role.length + 4) {
         node.textContent = role;
         return;
@@ -83,15 +83,15 @@ export default function Home() {
   return (
     <main>
       <header>
-        <button className="logo" aria-label="Kim Minseok — replay introduction" onClick={() => setPlay(n => n + 1)}>
-          <span>Logo</span><span>Designed by kim</span><span>kim min seok</span>
+        <button className="logo" aria-label="designed by kim — kim min seok, replay introduction" onClick={() => setPlay(n => n + 1)}>
+          <span>designed by kim</span><span>kim min seok</span>
         </button>
         <nav aria-label="Portfolio">
           {sections.map(item => (
             <button key={item} aria-haspopup="dialog" onClick={() => {
               setSection(item);
               dialog.current?.showModal();
-            }}>{item}</button>
+            }}><span>{item}</span></button>
           ))}
         </nav>
       </header>
